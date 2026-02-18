@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Mubarak</title>
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#050010;
+    color:white;
+}
+
+/* FULL SCREEN */
+.screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* ---------------- LANDING ---------------- */
+
+#landing{
+    background:linear-gradient(45deg,
+    #ff00ff,#00ffff,#ffd700,#ff0040,#00ff88);
+    background-size:500% 500%;
+    animation:bgMove 8s infinite alternate;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0%}
+    100%{background-position:100%}
+}
+
+#landing h1{
+    font-size:2rem;
+    padding:20px;
+    animation:zoom 3s infinite;
+}
+
+@keyframes zoom{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+}
+
+#revealBtn{
+    margin-top:20px;
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    font-size:1.2rem;
+    background:black;
+    color:#0ff;
+    box-shadow:0 0 20px cyan;
+    cursor:pointer;
+    animation:glow 1.5s infinite;
+}
+
+@keyframes glow{
+    0%,100%{box-shadow:0 0 10px cyan}
+    50%{box-shadow:0 0 30px magenta}
+}
+
+/* ---------------- MAIN ---------------- */
+
+#main{
+    display:none;
+    background:linear-gradient(to bottom,#1a0033,#020018);
+    text-align:center;
+    padding:10px;
+}
+
+/* Image */
+#rakhi{
+    width:80%;
+    max-width:350px;
+    border-radius:15px;
+    margin-top:20px;
+    animation:pulse 3s infinite;
+    box-shadow:0 0 30px magenta;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+}
+
+/* Title */
+#title{
+    font-size:2rem;
+    margin-top:15px;
+    padding:10px 20px;
+    background:linear-gradient(45deg,#ff00ff,#00ffff);
+    border-radius:20px;
+    animation:disco 2s infinite;
+    box-shadow:0 0 20px cyan;
+}
+
+@keyframes disco{
+    0%{filter:hue-rotate(0deg)}
+    100%{filter:hue-rotate(360deg)}
+}
+
+/* Greeting */
+#greet{
+    margin:15px;
+    font-size:1.2rem;
+    padding:10px;
+    background:rgba(0,255,255,0.1);
+    border-radius:15px;
+    box-shadow:0 0 15px cyan;
+}
+
+#nameSpan{
+    color:#ff00ff;
+    animation:nameGlow 1.5s infinite;
+}
+
+@keyframes nameGlow{
+    0%,100%{text-shadow:0 0 5px magenta}
+    50%{text-shadow:0 0 20px cyan}
+}
+
+/* Inputs */
+
+.inputBox{
+    width:90%;
+    margin:5px auto;
+    padding:10px;
+    border-radius:20px;
+    border:2px solid cyan;
+    background:black;
+    color:white;
+    outline:none;
+}
+
+/* Gift Button */
+
+.gift-button{
+    display:inline-block;
+    margin:10px;
+    padding:12px 25px;
+    background:linear-gradient(45deg,#ff0080,#ffcc00);
+    color:black;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+    animation:bounce 2s infinite;
+    box-shadow:0 0 20px gold;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+}
+
+/* WhatsApp */
+
+#shareBtn{
+    background:#25D366;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:1rem;
+    margin:10px;
+    cursor:pointer;
+    box-shadow:0 0 15px #25D366;
+}
+
+/* Effects */
+
+.confetti{
+    position:absolute;
+    width:8px;
+    height:8px;
+    background:red;
+    top:-10px;
+    animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+.flower{
+    position:absolute;
+    font-size:22px;
+    top:-30px;
+    animation:flowerFall linear infinite;
+}
+
+@keyframes flowerFall{
+    to{
+        transform:translateY(110vh) rotate(180deg);
+    }
+}
+
+.balloon{
+    position:absolute;
+    width:30px;
+    height:40px;
+    border-radius:50%;
+    opacity:0.8;
+    animation:balloonFall linear infinite;
+}
+
+@keyframes balloonFall{
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="screen">
+
+    <h1>Special Ramadan Mubarak message waiting for you</h1>
+
+    <button id="revealBtn">Click to Reveal</button>
+
+</div>
+
+<!-- MAIN -->
+<div id="main" class="screen">
+
+    <audio id="music" loop>
+        <source src="ramadan.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="title">🌙✨ Ramadan Mubarak ✨🌙</div>
+
+    <img src="ramadan.gif" id="rakhi">
+
+    <div id="greet">
+        <span id="nameSpan"></span> ki taraf se:<br>
+        <span id="msgSpan"></span>
+    </div>
+
+    <input id="nameInput" class="inputBox" placeholder="Enter your name">
+
+    <textarea id="msgInput" class="inputBox" rows="2"
+    placeholder="Type your message"></textarea>
+
+    <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+    <a href="https://amzn.to/4azEHhX" target="_blank" class="gift-button">
+        🎁 Special Ramadan Gifts 🎁 👆
+    </a>
+
+    <button id="shareBtn">📱 Share on WhatsApp</button>
+
+</div>
+
+<script>
+
+/* URL PARAMS */
+
+function getParam(name){
+    return new URLSearchParams(window.location.search).get(name);
+}
+
+let userName = getParam("name") || "Someone";
+let userMsg = getParam("msg") ||
+"Ramadan Mubarak! Allah aapki ibadat qubool kare 🤲";
+
+/* SET */
+
+document.getElementById("nameSpan").innerText = userName;
+document.getElementById("msgSpan").innerText = userMsg;
+
+document.getElementById("nameInput").value = userName;
+document.getElementById("msgInput").value = userMsg;
+
+/* REVEAL */
+
+document.getElementById("revealBtn").onclick = ()=>{
+
+    document.getElementById("landing").style.display="none";
+    document.getElementById("main").style.display="flex";
+
+    document.getElementById("music").play();
+
+    startEffects();
+};
+
+/* SHARE */
+
+document.getElementById("shareBtn").onclick = ()=>{
+
+    let n = document.getElementById("nameInput").value;
+    let m = document.getElementById("msgInput").value;
+
+    let url = location.origin + location.pathname +
+    "?name="+encodeURIComponent(n)+
+    "&msg="+encodeURIComponent(m);
+
+    let text = n+" ki taraf se: "+m+" "+url;
+
+    window.open("https://wa.me/?text="+encodeURIComponent(text));
+};
+
+/* EFFECTS */
+
+function startEffects(){
+
+    setInterval(()=>{
+        let c = document.createElement("div");
+        c.className="confetti";
+        c.style.left=Math.random()*100+"%";
+        c.style.background=`hsl(${Math.random()*360},100%,50%)`;
+        c.style.animationDuration=2+Math.random()*3+"s";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>c.remove(),5000);
+
+    },200);
+
+    const flowers=["🌸","🌼","🌺","🌻","💐","🌹","🥀","🪷","🌷"];
+
+    setInterval(()=>{
+
+        let f=document.createElement("div");
+        f.className="flower";
+        f.innerText=flowers[Math.floor(Math.random()*flowers.length)];
+
+        f.style.left=Math.random()*100+"%";
+        f.style.animationDuration=5+Math.random()*5+"s";
+
+        document.body.appendChild(f);
+
+        setTimeout(()=>f.remove(),10000);
+
+    },600);
+
+    setInterval(()=>{
+
+        let b=document.createElement("div");
+        b.className="balloon";
+
+        b.style.left=Math.random()*100+"%";
+        b.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+        let s=20+Math.random()*30;
+        b.style.width=s+"px";
+        b.style.height=s*1.3+"px";
+
+        b.style.animationDuration=6+Math.random()*6+"s";
+
+        b.style.boxShadow="0 0 15px "+b.style.background;
+
+        document.body.appendChild(b);
+
+        setTimeout(()=>b.remove(),12000);
+
+    },800);
+}
+
+</script>
+
+</body>
+</html>
